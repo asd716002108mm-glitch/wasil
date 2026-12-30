@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>واصل – متجرك على واتساب</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co https://baqalatabumunadil.pythonanywhere.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="theme-color" content="#12a150">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="واصل">
@@ -58,7 +58,43 @@ label{font-size:13px;color:var(--m);font-weight:600}
 const K='wasel_v1',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
 let S={cfg:{name:'متجري',wa:'',cur:'ر.س',hi:'أهلاً بك في {store} 👋 كيف نخدمك؟ يمكنك تصفح منتجاتنا وطلبها مباشرة.',away:'شكراً لتواصلك مع {store}. نحن خارج أوقات الدوام حالياً وسنرد عليك فور عودتنا 🌙',dm:'مرحباً {name}، تذكير ودي من {store}: المبلغ المستحق عليك {amount}. شكراً لك 🌷',am:'مرحباً {name}، نذكّرك بموعدك لدى {store} في {date}. بانتظارك 🌟'},contacts:[],appts:[],debts:[],camps:[],prods:[],rules:[{id:'r1',k:'السعر,الأسعار,بكم',r:'أسعارنا في كتالوج المتجر، اطلب منا الرابط وسنرسله لك ✅'},{id:'r2',k:'توصيل,التوصيل',r:'نوفر خدمة التوصيل. أخبرنا بموقعك وسنحسب لك الرسوم 🚚'},{id:'r3',k:'الموقع,العنوان,وين',r:'موقعنا: (ضع رابط الموقع هنا) 📍'},{id:'r4',k:'دوام,ساعات,مفتوح',r:'ساعات العمل: يومياً من 9 صباحاً إلى 11 مساءً 🕘'}]};
 try{const r=JSON.parse(localStorage.getItem(K));if(r)S=Object.assign(S,r,{cfg:Object.assign(S.cfg,r.cfg)})}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}cloudPush()};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}cloudPush();queueWasilSync()};
+
+/* ===== مزامنة واصل التلقائية عبر خادم تجارتنا ===== */
+const WASIL_SYNC_BASE='https://baqalatabumunadil.pythonanywhere.com';
+let wasilSyncState={};try{wasilSyncState=JSON.parse(localStorage.getItem('wasel_sync_v1')||'{}')}catch(e){}
+let wasilSyncTimer=null,wasilSyncRetry=0,wasilSyncBusy=false;
+function saveWasilSyncState(){try{localStorage.setItem('wasel_sync_v1',JSON.stringify(wasilSyncState))}catch(e){}renderWasilSyncStatus()}
+function wasilPublicSnapshot(){return{n:S.cfg.name,w:String(S.cfg.wa||'').replace(/\D/g,''),c:S.cfg.cur||'ر.ي',p:S.prods.filter(p=>p.on!==0).map(p=>[p.n,+p.p,p.g||'',p.e||''])}}
+function wasilSyncStatusText(){
+ if(!wasilSyncState.token)return 'غير مقترن بعد. أنشئ رمز الإقران من إعدادات التاجر في تجارتنا ثم أدخله هنا مرة واحدة.';
+ if(wasilSyncBusy)return 'جارٍ تحديث رابط المتجر…';
+ if(wasilSyncState.error)return 'تعذرت آخر مزامنة: '+wasilSyncState.error+' ستُعاد المحاولة تلقائياً.';
+ if(wasilSyncState.last)return 'آخر مزامنة ناجحة: '+new Date(wasilSyncState.last).toLocaleString('ar-EG-u-nu-latn')+' · المنتجات المفعلة: '+(wasilSyncState.products??'—');
+ return 'مقترن، وبانتظار أول مزامنة.'}
+function renderWasilSyncStatus(){const e=document.querySelector('#wasilSyncStatus');if(e)e.textContent=wasilSyncStatusText()}
+function wasilSyncCard(){return `<div class="c"><h3>🔄 التحديث التلقائي لرابط المتجر</h3><div class="mu" id="wasilSyncStatus">${esc(wasilSyncStatusText())}</div>`+
+ (wasilSyncState.token?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" onclick="syncWasilNow()">مزامنة الآن</button><button class="btn bd sm" onclick="unpairWasilLocal()">فصل هذا الجهاز</button></div>`
+ :`<label>رمز إقران واصل من تجارتنا</label><input id="wasilPairCode" inputmode="numeric" autocomplete="one-time-code" placeholder="12345 67890"><button class="btn" style="width:100%" onclick="pairWasil()">اقتران وتفعيل التحديث التلقائي</button>`)+`</div>`}
+async function pairWasil(){const code=(document.querySelector('#wasilPairCode')?.value||'').replace(/\D/g,'');
+ if(code.length!==10)return toast('أدخل رمز الإقران المكوّن من 10 أرقام');
+ try{const r=await fetch(WASIL_SYNC_BASE+'/api/wasil/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,label:'تطبيق بقالة ابو مناضل'})});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'تعذر الإقران');
+ wasilSyncState={token:d.device_token,slug:d.store_slug,last:'',error:''};saveWasilSyncState();toast('تم الاقتران ✅');R();queueWasilSync(0);
+ }catch(e){toast(e.message||'تعذر الإقران')}}
+async function syncWasilNow(){if(!wasilSyncState.token||wasilSyncBusy)return;wasilSyncBusy=true;renderWasilSyncStatus();
+ try{const r=await fetch(WASIL_SYNC_BASE+'/api/wasil/sync',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+wasilSyncState.token},body:JSON.stringify({store:wasilPublicSnapshot()})});
+ const d=await r.json().catch(()=>({}));
+ if(r.status===401){wasilSyncState={error:'أُلغي إقران هذا الجهاز من تجارتنا'};saveWasilSyncState();R();return}
+ if(!r.ok)throw new Error(d.error||'تعذرت المزامنة');
+ wasilSyncState.last=d.updated_at||new Date().toISOString();wasilSyncState.products=d.products;wasilSyncState.version=d.version;wasilSyncState.error='';wasilSyncRetry=0;saveWasilSyncState();
+ }catch(e){wasilSyncState.error=e.message||'لا يوجد اتصال';saveWasilSyncState();wasilSyncRetry=Math.min(wasilSyncRetry+1,6);clearTimeout(wasilSyncTimer);wasilSyncTimer=setTimeout(syncWasilNow,Math.min(300000,5000*(2**wasilSyncRetry)))}
+ finally{wasilSyncBusy=false;renderWasilSyncStatus()}}
+function queueWasilSync(delay=900){if(!wasilSyncState.token)return;clearTimeout(wasilSyncTimer);wasilSyncTimer=setTimeout(syncWasilNow,delay)}
+function unpairWasilLocal(){if(!confirm('فصل هذا الجهاز عن التحديث التلقائي؟ منتجاتك وعملاؤك في الهاتف لن يُحذفوا.'))return;wasilSyncState={};saveWasilSyncState();R()}
+addEventListener('online',()=>queueWasilSync(0));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueWasilSync(0)});
+
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fm=n=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 const P={h:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',c:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',r:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',m:'M3 11v2a1 1 0 0 0 1 1h3l8 5V5L7 10H4a1 1 0 0 0-1 1zM19 8a5 5 0 0 1 0 8',s:'M3 9l1-5h16l1 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8'};
@@ -134,7 +170,7 @@ modal(`<h3>${esc(m.n)}</h3><div class="mu" style="white-space:pre-wrap">${esc(m.
 function sendM(id,cid){const m=S.camps.find(x=>x.id==id),c=cc(cid);wa(c.p,fill(m.m,c));m.s[cid]=1;save();R();cmp(id)}
 function m_(id,d){const m=S.camps.find(x=>x.id==id);if(d)S.camps=S.camps.filter(x=>x!=m);else m.s={};save();close_();R()}
 /* المتجر */
-function vS(){return `<div class="c"><h3>🔗 رابط متجرك الخاص</h3><div class="mu">يعرض منتجاتك ويرسل الطلبات إلى واتساب ${esc(S.cfg.wa||'(أضف رقمك من ⚙️)')}. ${CL.on()?'يتحدّث الرابط تلقائياً مع أي تعديل.':'أعد مشاركة الرابط بعد أي تعديل على المنتجات.'}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" onclick="sh_('c')">نسخ الرابط</button><button class="btn bs sm" onclick="sh_('w')">مشاركة واتساب</button><button class="btn bs sm" onclick="sh_('o')">معاينة</button></div></div><div class="c"><h3>🛍️ المنتجات (${fm(S.prods.length)})</h3>`
+function vS(){return `<div class="c"><h3>🔗 رابط متجرك الخاص</h3><div class="mu">يعرض منتجاتك ويرسل الطلبات إلى واتساب ${esc(S.cfg.wa||'(أضف رقمك من ⚙️)')}. ${CL.on()?'يتحدّث الرابط تلقائياً مع أي تعديل.':'أعد مشاركة الرابط بعد أي تعديل على المنتجات.'}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" onclick="sh_('c')">نسخ الرابط</button><button class="btn bs sm" onclick="sh_('w')">مشاركة واتساب</button><button class="btn bs sm" onclick="sh_('o')">معاينة</button></div></div>`+wasilSyncCard()+`<div class="c"><h3>🛍️ المنتجات (${fm(S.prods.length)})</h3>`
 +(S.prods.map(p=>`<div class="r"><div class="av" style="font-size:22px" onclick="editP('${p.id}')">${esc(p.e||'🛍️')}</div><div onclick="editP('${p.id}')"><b>${esc(p.n)}</b><div class="mu">${fm(p.p)} ${esc(S.cfg.cur)}${p.g?' · '+esc(p.g):''}</div></div><button class="tg ${p.on===0?'':'on'}" onclick="tgl('${p.id}')"></button></div>`).join('')||'<div class="mu">أضف منتجاتك لتظهر في المتجر</div>')+`</div><button class="fab" onclick="addP()">+</button>`}
 function sh_(m){if(!LK)return toast('انتظر لحظة وأعد المحاولة');m=='c'?cp(LK):m=='w'?wa('','🛒 تفضل متجر '+S.cfg.name+':\n'+LK):window.open(LK,'_blank','noopener,noreferrer')}
 function tgl(id){const p=S.prods.find(x=>x.id==id);p.on=p.on===0?1:0;save();R()}
@@ -148,7 +184,7 @@ function exp(){if(window.AndroidBridge){AndroidBridge.saveBackup(JSON.stringify(
 function imp(i){const r=new FileReader();r.onload=()=>{try{const c=san(JSON.parse(r.result));S=Object.assign(S,c,{cfg:Object.assign(S.cfg,c.cfg)});save();close_();R();toast('تم الاستيراد ✅')}catch(e){toast('ملف غير صالح')}};r.readAsText(i.files[0])}
 /* العرض */
 function R(){const T={h:['الرئيسية',vH],c:['العملاء',vC],r:['الردود',vR],m:['الحملات',vM],s:['المتجر',vS]};
-$('#app').innerHTML=`<div class="hd"><div class="rw"><div><small>مرحباً 👋 · إصدار 1.0.5</small><h1>${esc(S.cfg.name)}</h1></div><button class="ib" onclick="set_()">⚙️</button></div><div class="hs">${T[tab][0]}</div></div><main>${T[tab][1]()}</main>`;
+$('#app').innerHTML=`<div class="hd"><div class="rw"><div><small>مرحباً 👋 · إصدار 1.0.7</small><h1>${esc(S.cfg.name)}</h1></div><button class="ib" onclick="set_()">⚙️</button></div><div class="hs">${T[tab][0]}</div></div><main>${T[tab][1]()}</main>`;
 $('#tb').innerHTML=Object.keys(T).map(k=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${ic(k)}<span>${T[k][0]}</span></button>`).join('');
 if(tab=='s'||tab=='r')link().then(l=>LK=l).catch(()=>{})}
 /* واجهة الزبون: متجر برابط خاص */
@@ -207,7 +243,7 @@ if(SLUG)fetch(WASEL.url+'/rest/v1/orders',{method:'POST',keepalive:true,headers:
 wa(d.w,`🛒 *طلب جديد*${nm?' من '+nm:''}\n`+items.map(i=>`• ${i[0]} × ${i[1]} = ${fm(i[2])} ${d.c}`).join('\n')+`\n\n*الإجمالي: ${fm(tot)} ${d.c}*`+(nt?`\n📝 ${nt}`:''))};
 draw()}
 addEventListener('hashchange',()=>location.reload());
-if(location.hash.startsWith('#s=')||location.hash.startsWith('#/'))storeMode();else{addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;if(tab=='h')R()});boot()}
+if(location.hash.startsWith('#s=')||location.hash.startsWith('#/'))storeMode();else{setTimeout(()=>queueWasilSync(0),1200);addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;if(tab=='h')R()});boot()}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
