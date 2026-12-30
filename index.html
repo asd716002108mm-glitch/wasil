@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>واصل – متجرك على واتساب</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#12a150">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="واصل">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f6fb;--c:#fff;--t:#0b1220;--m:#667085;--p:#0fb26b;--b:#e8ecf3;--sh:0 8px 28px #0b122010}
+@media(prefers-color-scheme:dark){:root{--bg:#070b12;--c:#111925;--t:#eaf0f8;--m:#8b9bb2;--p:#27c47e;--b:#1f2a3a;--sh:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(900px 420px at 100% -8%,#0fb26b2b,transparent),radial-gradient(700px 360px at 0% 0%,#3b82f620,transparent),var(--bg);background-attachment:fixed;color:var(--t);font:15px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.hd{padding:calc(20px + env(safe-area-inset-top)) 20px 6px;max-width:640px;margin:auto}
+.hd h1{margin:2px 0 0;font-size:26px;letter-spacing:-.3px}.hd small{color:var(--m)}.hs{margin-top:14px;font-size:13px;font-weight:700;color:var(--p);letter-spacing:.3px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ib{background:var(--c);border:1px solid var(--b);width:44px;height:44px;border-radius:16px;font-size:20px;box-shadow:var(--sh)}
+.lg{width:68px;height:68px;border-radius:24px;margin:10px auto;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#0fb26b,#067a47);box-shadow:0 12px 28px #0fb26b55}
+main{padding:8px 16px;margin:auto;max-width:640px}
+.c{background:var(--c);border:1px solid var(--b);border-radius:24px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.c h3{margin:0 0 10px;font-size:16px}
+.r{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--b)}.r:last-child{border:0}
+.r>div:not(.av){flex:1;min-width:0}.mu{color:var(--m);font-size:13px}
+.av{width:44px;height:44px;border-radius:16px;background:linear-gradient(135deg,#0fb26b22,#3b82f622);color:var(--p);display:grid;place-items:center;font-weight:700;flex:none}
+.btn{background:linear-gradient(135deg,#12c277,#0a9a5c);color:#fff;border:0;border-radius:99px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px #0fb26b3a}
+.btn:disabled{opacity:.6}.bs{background:#0fb26b1c;color:var(--p);box-shadow:none}.bd{background:#e5484d1c;color:#e5484d;box-shadow:none}.sm{padding:8px 15px;font-size:13px}
+input,select,textarea{width:100%;font:inherit;padding:13px 14px;border:1px solid var(--b);border-radius:16px;background:var(--bg);color:var(--t);margin:4px 0 12px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px #0fb26b26}
+label{font-size:13px;color:var(--m);font-weight:600}
+#tb{position:fixed;left:12px;right:12px;max-width:616px;margin:auto;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:2px;background:color-mix(in srgb,var(--c) 82%,transparent);backdrop-filter:blur(20px);border:1px solid var(--b);border-radius:28px;padding:6px;box-shadow:0 14px 34px #0b122026;z-index:5}
+#tb button{flex:1;border:0;background:none;color:var(--m);display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:11px;padding:8px 0;border-radius:22px;transition:.2s}
+#tb button.on{color:#fff;background:linear-gradient(135deg,#12c277,#0a9a5c);font-weight:700}
+.ov{position:fixed;inset:0;background:#070b1288;backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sh{background:var(--c);width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:30px 30px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom))}
+.gb{width:42px;height:5px;border-radius:9px;background:var(--b);margin:0 auto 14px}.sh h3{margin:0 0 12px}
+.fab{position:fixed;left:20px;bottom:calc(98px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:22px;border:0;background:linear-gradient(135deg,#12c277,#0a9a5c);color:#fff;font-size:30px;box-shadow:0 10px 26px #0fb26b66;z-index:4}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.sx{border-radius:22px;padding:14px 8px;color:#fff;text-align:center}.sx b{display:block;font-size:21px}.sx .mu{color:#ffffffd0;font-size:12px}
+.sx:nth-child(1){background:linear-gradient(135deg,#0fb26b,#067a47)}.sx:nth-child(2){background:linear-gradient(135deg,#f59e0b,#d97706)}.sx:nth-child(3){background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.bg{font-size:12px;padding:4px 10px;border-radius:99px;background:#0fb26b1c;color:var(--p);white-space:nowrap}.bg.w{background:#f59e0b1f;color:#d98200}
+.seg{display:flex;background:var(--bg);border-radius:16px;padding:4px;margin-bottom:14px}.seg button{flex:1;border:0;background:none;padding:10px;border-radius:13px;font:inherit;color:var(--m)}.seg .on{background:var(--c);color:var(--t);font-weight:700;box-shadow:var(--sh)}
+.chs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}.ch{padding:8px 16px;border-radius:99px;background:var(--c);white-space:nowrap;border:1px solid var(--b)}.ch.on{background:var(--p);color:#fff;border-color:var(--p)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pc{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:8px 2px;text-align:center;box-shadow:var(--sh);display:flex;flex-direction:column;gap:3px;align-items:center;min-width:0}.pc b{font-size:18px;line-height:1.3;overflow-wrap:anywhere}.pc .mu{font-size:17px;font-weight:800;color:var(--t);white-space:nowrap}.pc .btn.sm{padding:8px 20px;font-size:16px}
+.em{font-size:26px;line-height:1.15}.st{display:flex;align-items:center;gap:6px}.st button{width:30px;height:30px;border-radius:14px;border:0;background:#0fb26b1c;color:var(--p);font-size:20px}
+.cb{position:fixed;left:12px;right:12px;max-width:616px;margin:auto;bottom:calc(12px + env(safe-area-inset-bottom));background:#0b1220;color:#fff;border-radius:26px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:6;box-shadow:0 14px 34px #0b122055}
+.tg{width:48px;height:29px;border-radius:99px;background:var(--b);position:relative;border:0;flex:none}.tg:after{content:"";position:absolute;top:3px;right:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px #0003}.tg.on{background:var(--p)}.tg.on:after{right:22px}
+#ts{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#0b1220;color:#fff;padding:11px 20px;border-radius:99px;z-index:20;display:none;box-shadow:0 10px 26px #0b122055}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="tb"></div><div id="md"></div><div id="ts"></div>
+<script src="config.js"></script>
+<script>
+const K='wasel_v1',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+let S={cfg:{name:'متجري',wa:'',cur:'ر.س',hi:'أهلاً بك في {store} 👋 كيف نخدمك؟ يمكنك تصفح منتجاتنا وطلبها مباشرة.',away:'شكراً لتواصلك مع {store}. نحن خارج أوقات الدوام حالياً وسنرد عليك فور عودتنا 🌙',dm:'مرحباً {name}، تذكير ودي من {store}: المبلغ المستحق عليك {amount}. شكراً لك 🌷',am:'مرحباً {name}، نذكّرك بموعدك لدى {store} في {date}. بانتظارك 🌟'},contacts:[],appts:[],debts:[],camps:[],prods:[],rules:[{id:'r1',k:'السعر,الأسعار,بكم',r:'أسعارنا في كتالوج المتجر، اطلب منا الرابط وسنرسله لك ✅'},{id:'r2',k:'توصيل,التوصيل',r:'نوفر خدمة التوصيل. أخبرنا بموقعك وسنحسب لك الرسوم 🚚'},{id:'r3',k:'الموقع,العنوان,وين',r:'موقعنا: (ضع رابط الموقع هنا) 📍'},{id:'r4',k:'دوام,ساعات,مفتوح',r:'ساعات العمل: يومياً من 9 صباحاً إلى 11 مساءً 🕘'}]};
+try{const r=JSON.parse(localStorage.getItem(K));if(r)S=Object.assign(S,r,{cfg:Object.assign(S.cfg,r.cfg)})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}cloudPush()};
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fm=n=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const P={h:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',c:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',r:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',m:'M3 11v2a1 1 0 0 0 1 1h3l8 5V5L7 10H4a1 1 0 0 0-1 1zM19 8a5 5 0 0 1 0 8',s:'M3 9l1-5h16l1 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8'};
+const ic=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[k]}"/></svg>`;
+let tab='h',cq='',ip=null,LK='';
+const td=(n=0)=>{const d=new Date(Date.now()+n*864e5);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const cc=i=>S.contacts.find(x=>x.id==i)||{n:'محذوف',p:'',id:0};
+const owed=i=>S.debts.filter(d=>d.c==i&&!d.p).reduce((a,d)=>a+ +d.a,0);
+const fill=(t,c,x={})=>t.replace(/\{name\}/g,c.n).replace(/\{store\}/g,S.cfg.name).replace(/\{amount\}/g,fm(owed(c.id))+' '+S.cfg.cur).replace(/\{date\}/g,x.date||'');
+const wa=(p,t)=>{location.href='https://wa.me/'+String(p||'').replace(/\D/g,'')+'?text='+encodeURIComponent(t)};
+function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+const cp=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('تم النسخ ✅'),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('تم النسخ ✅')}catch(e){toast('تعذر النسخ')}a.remove()})};
+const modal=h=>{$('#md').innerHTML=`<div class="ov" onclick="if(event.target==this)close_()"><div class="sh"><div class="gb"></div>${h}</div></div>`};
+const close_=()=>{$('#md').innerHTML=''};
+const go=t=>{tab=t;R()};
+const emp=t=>`<div class="c mu" style="text-align:center;padding:26px">${t}</div>`;
+const b64u=b=>{let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function zip(s){return b64u(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())}
+async function unzip(c){const b=Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
+const PUB='https://asd716002108mm-glitch.github.io/wasil/';const link=async()=>CL.on()&&S.cfg.slug?PUB+'#/'+S.cfg.slug:PUB+'#s='+await zip(JSON.stringify({n:S.cfg.name,w:S.cfg.wa,c:S.cfg.cur,p:S.prods.filter(p=>p.on!==0).map(p=>[p.n,+p.p,p.g||'',p.e||''])}));
+function form(t,fs,cb,del,ex=''){window.dl_=del;window.fs_=()=>{const v={};fs.forEach(f=>v[f.k]=$('#f_'+f.k).value);if(cb(v)!==false){save();close_();R()}};
+modal(`<h3>${t}</h3>`+fs.map(f=>`<label>${f.l}</label>`+(f.t=='area'?`<textarea id="f_${f.k}" rows="3">${esc(f.v||'')}</textarea>`:f.t=='sel'?`<select id="f_${f.k}">${f.o.map(o=>`<option value="${o[0]}"${o[0]==f.v?' selected':''}>${o[1]}</option>`).join('')}</select>`:`<input id="f_${f.k}" type="${f.t||'text'}" value="${esc(f.v||'')}" ${f.h?`placeholder="${f.h}"`:''}>`)).join('')+`<button class="btn" style="width:100%" onclick="fs_()">حفظ</button>`+(del?`<button class="btn bd" style="width:100%;margin-top:8px" onclick="close_();dl_();save();R()">حذف</button>`:'')+ex)}
+/* الرئيسية */
+function vH(){const t=td(),m=td(1);
+const ds=S.debts.filter(d=>!d.p&&d.d&&d.d<=t),as=S.appts.filter(a=>!a.x&&a.t.slice(0,10)>=t&&a.t.slice(0,10)<=m).sort((a,b)=>a.t<b.t?-1:1);
+const tot=S.debts.filter(d=>!d.p).reduce((a,d)=>a+ +d.a,0);
+return bn()+`<div class="g3"><div class="sx"><b>${fm(S.contacts.length)}</b><span class="mu">عميل</span></div><div class="sx"><b>${fm(tot)}</b><span class="mu">ديون</span></div><div class="sx"><b>${fm(as.length)}</b><span class="mu">مواعيد قريبة</span></div></div>`
++(ip?`<div class="c r"><div><b>📲 ثبّت التطبيق</b><div class="mu">أضفه لشاشتك الرئيسية</div></div><button class="btn sm" onclick="ins()">تثبيت</button></div>`:'')
++`<div class="c"><h3>🔔 تذكيرات اليوم</h3>`+(ds.map(d=>`<div class="r"><div class="av">💰</div><div><b>${esc(cc(d.c).n)}</b><div class="mu">دين ${fm(d.a)} ${esc(S.cfg.cur)} · استحقاق ${d.d}</div></div><button class="btn sm" onclick="remD('${d.id}')">تذكير</button></div>`).join('')+as.map(a=>`<div class="r"><div class="av">📅</div><div><b>${esc(cc(a.c).n)}</b><div class="mu">${new Date(a.t).toLocaleString('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})} ${esc(a.n||'')}</div></div><button class="btn sm" onclick="remA('${a.id}')">تذكير</button></div>`).join('')||'<div class="mu">لا توجد تذكيرات الآن ✨</div>')+`</div>`
++ordersCard()+`<div class="c"><h3>⚡ ابدأ من هنا</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn bs sm" onclick="go('r')">الردود والكتالوج</button><button class="btn bs sm" onclick="go('m')">حملة جديدة</button><button class="btn bs sm" onclick="go('s')">رابط المتجر</button><button class="btn sm" onclick="shareApp()">📤 شارك التطبيق</button></div></div>`}
+function remD(id){const d=S.debts.find(x=>x.id==id),c=cc(d.c);wa(c.p,fill(S.cfg.dm,c))}
+function remA(id){const a=S.appts.find(x=>x.id==id),c=cc(a.c);wa(c.p,fill(S.cfg.am,c,{date:new Date(a.t).toLocaleString('ar-EG-u-nu-latn',{dateStyle:'full',timeStyle:'short'})}))}
+function shareApp(){const u=PUB,t='جرّب تطبيق واصل لإدارة متجرك على واتساب: '+u;if(window.AndroidBridge)AndroidBridge.share(t);else if(navigator.share)navigator.share({title:'واصل',text:t,url:u}).catch(()=>{});else wa('',t)}
+const okid=i=>/^[a-z0-9]{3,12}$/.test(i);
+function san(d){d=d&&typeof d=='object'?d:{};const o={};['contacts','appts','debts','camps','prods','rules'].forEach(k=>{o[k]=(Array.isArray(d[k])?d[k]:[]).filter(x=>x&&typeof x=='object'&&okid(x.id))});o.contacts.forEach(c=>c.p=String(c.p||'').replace(/\D/g,''));o.appts.forEach(a=>a.t=String(a.t||''));[...o.appts,...o.debts].forEach(x=>x.c=okid(x.c)?x.c:'');o.camps.forEach(m=>{if(!m.s||typeof m.s!='object')m.s={}});const g=d.cfg&&typeof d.cfg=='object'?d.cfg:{};o.cfg=Object.assign({},g,{wa:String(g.wa||'').replace(/\D/g,''),slug:/^[a-z0-9-]{3,30}$/.test(g.slug||'')?g.slug:''});return o}
+function ins(){ip.prompt();ip.userChoice.then(()=>{ip=null;R()})}
+/* العملاء */
+function cl(){return S.contacts.filter(c=>!cq||(c.n+c.p).includes(cq)).map(c=>`<div class="r" onclick="ct('${c.id}')"><div class="av">${esc(c.n[0]||'؟')}</div><div><b>${esc(c.n)}</b><div class="mu">${esc(c.p)}</div></div>${owed(c.id)?`<span class="bg w">${fm(owed(c.id))} ${esc(S.cfg.cur)}</span>`:''}</div>`).join('')||'<div class="mu" style="text-align:center;padding:16px">لا يوجد عملاء بعد</div>'}
+function vC(){return `<button class="btn" style="width:100%;margin-bottom:12px;font-size:17px" onclick="addC();pickC()">📇 إضافة من سجل أسماء الهاتف</button><div class="c"><input placeholder="🔍 بحث بالاسم أو الرقم" value="${esc(cq)}" oninput="cq=this.value;$('#cl').innerHTML=cl()"><div id="cl">${cl()}</div></div><button class="fab" onclick="addC()">+</button>`}
+const cf=c=>[{k:'n',l:'الاسم',v:c.n},{k:'p',l:'رقم واتساب مع رمز الدولة',t:'tel',h:'9677xxxxxxxx',v:c.p}];
+const okC=v=>{if(!v.n.trim()||v.p.replace(/\D/g,'').length<8){toast('أكمل الاسم والرقم');return false}};
+window.fillContact=(n,p)=>{const a=$('#f_n'),b=$('#f_p');if(a)a.value=n;if(b)b.value=p};window.pickC=async()=>{if(window.AndroidBridge&&AndroidBridge.pickContact){AndroidBridge.pickContact();return}if(navigator.contacts&&navigator.contacts.select){try{const r=await navigator.contacts.select(['name','tel'],{multiple:false});if(r&&r[0])fillContact((r[0].name||[])[0]||'',((r[0].tel||[])[0]||'').replace(/[^\d+]/g,''))}catch(e){}return}toast('اختيار جهات الاتصال يعمل من تطبيق بقالة ابو مناضل')};function addC(){form('عميل جديد',cf({}),v=>{if(okC(v)===false)return false;S.contacts.push({id:uid(),n:v.n.trim(),p:v.p.replace(/\D/g,'')})});const h=document.querySelector('.sh h3');if(h)h.insertAdjacentHTML('afterend',`<button class="btn bs" style="width:100%;margin-bottom:12px;font-size:16px" onclick="pickC()">📇 اختيار الاسم والرقم من جهات اتصال الهاتف</button>`)}
+function editC(id){const c=cc(id);form('تعديل العميل',cf(c),v=>{if(okC(v)===false)return false;c.n=v.n.trim();c.p=v.p.replace(/\D/g,'')},()=>{S.contacts=S.contacts.filter(x=>x.id!=id);S.debts=S.debts.filter(x=>x.c!=id);S.appts=S.appts.filter(x=>x.c!=id)})}
+function ct(id){const c=cc(id),ds=S.debts.filter(d=>d.c==id),as=S.appts.filter(a=>a.c==id).sort((a,b)=>a.t<b.t?-1:1);
+modal(`<h3>${esc(c.n)}</h3><div class="mu">${esc(c.p)}${owed(id)?' · مستحق '+fm(owed(id))+' '+esc(S.cfg.cur):''}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="btn sm" onclick="wa('${c.p}','')">💬 واتساب</button><button class="btn bs sm" onclick="addD('${id}')">+ دين</button><button class="btn bs sm" onclick="addA('${id}')">+ موعد</button><button class="btn bs sm" onclick="editC('${id}')">تعديل</button></div>`
++(ds.length?`<h3>الديون</h3>`+ds.map(d=>`<div class="r"><div><b>${fm(d.a)} ${esc(S.cfg.cur)}</b><div class="mu">${d.d||'بدون تاريخ'} ${esc(d.n||'')}</div></div>${d.p?'<span class="bg">مسدد</span>':`<button class="btn sm" onclick="payD('${d.id}')">سُدّد</button>`}</div>`).join(''):'')
++(as.length?`<h3 style="margin-top:12px">المواعيد</h3>`+as.map(a=>`<div class="r"><div><b>${new Date(a.t).toLocaleString('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})}</b><div class="mu">${esc(a.n||'')}</div></div>${a.x?'<span class="bg">تم</span>':`<button class="btn sm" onclick="doneA('${a.id}')">تم</button>`}</div>`).join(''):''))}
+function payD(id){const d=S.debts.find(x=>x.id==id);d.p=1;save();R();ct(d.c)}
+function doneA(id){const a=S.appts.find(x=>x.id==id);a.x=1;save();R();ct(a.c)}
+function addD(id){form('دين جديد',[{k:'a',l:'المبلغ',t:'number'},{k:'d',l:'تاريخ الاستحقاق',t:'date'},{k:'n',l:'ملاحظة'}],v=>{if(!(+v.a>0)){toast('أدخل المبلغ');return false}S.debts.push({id:uid(),c:id,a:+v.a,d:v.d,n:v.n,p:0});setTimeout(()=>ct(id))})}
+function addA(id){form('موعد جديد',[{k:'t',l:'التاريخ والوقت',t:'datetime-local'},{k:'n',l:'ملاحظة'}],v=>{if(!v.t){toast('حدد الموعد');return false}S.appts.push({id:uid(),c:id,t:v.t,n:v.n,x:0});setTimeout(()=>ct(id))})}
+/* الردود والكتالوج */
+const mm=[['hi','👋 رسالة الترحيب'],['away','🌙 رسالة خارج الدوام']];
+function vR(){return `<div class="c"><h3>رسائل واتساب للأعمال</h3>`+mm.map(m=>`<div class="r"><div><b>${m[1]}</b><div class="mu" style="white-space:pre-wrap">${esc(fill(S.cfg[m[0]],{n:'',id:0}))}</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn sm" onclick="cp(fill(S.cfg.${m[0]},{n:'',id:0}))">نسخ</button><button class="btn bs sm" onclick="edM('${m[0]}')">تعديل</button></div></div>`).join('')+`<div class="mu" style="margin-top:8px">الصقها في واتساب للأعمال ← الأدوات التجارية ← رسالة الترحيب / رسالة الغياب.</div></div>`
++`<div class="c"><div class="rw"><h3>⚡ ردود بالكلمات المفتاحية</h3><button class="btn sm" onclick="addR()">+ رد</button></div>`+(S.rules.map(r=>`<div class="r" onclick="editR('${r.id}')"><div><b>${esc(r.k)}</b><div class="mu">${esc(r.r)}</div></div></div>`).join('')||'<div class="mu">لا توجد ردود</div>')+`</div>`
++`<div class="c"><h3>🧪 جرّب رسالة عميل</h3><textarea id="tin" rows="2" placeholder="الصق رسالة العميل هنا، مثل: كم السعر؟"></textarea><input id="tph" type="tel" placeholder="رقم العميل (اختياري)"><button class="btn" style="width:100%" onclick="sug()">اقترح الرد</button><div id="tout"></div></div>`
++`<div class="c"><h3>🛍️ الكتالوج</h3><div class="mu">نص منسّق بمنتجاتك ورابط متجرك الخاص.</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" onclick="cat_('c')">نسخ الكتالوج</button><button class="btn bs sm" onclick="cat_('w')">إرسال عبر واتساب</button></div></div>`}
+function edM(k){form(k=='hi'?'رسالة الترحيب':'رسالة خارج الدوام',[{k:'v',l:'النص (المتغير: {store})',t:'area',v:S.cfg[k]}],v=>{S.cfg[k]=v.v})}
+const rf=r=>[{k:'k',l:'الكلمات المفتاحية (افصل بفاصلة)',v:r.k},{k:'r',l:'نص الرد',t:'area',v:r.r}];
+function addR(){form('رد جديد',rf({}),v=>{if(!v.k.trim()||!v.r.trim())return false;S.rules.push({id:uid(),k:v.k.trim(),r:v.r.trim()})})}
+function editR(id){const r=S.rules.find(x=>x.id==id);form('تعديل الرد',rf(r),v=>{r.k=v.k.trim();r.r=v.r.trim()},()=>{S.rules=S.rules.filter(x=>x.id!=id)})}
+function sug(){const t=$('#tin').value,r=S.rules.find(r=>r.k.split(/[,،]/).some(k=>k.trim()&&t.includes(k.trim())));window.lr=r?r.r:fill(S.cfg.hi,{n:'',id:0});
+$('#tout').innerHTML=`<div class="c" style="background:#12a1501a;box-shadow:none;margin:8px 0 0"><div class="mu">${r?'✅ تطابقت كلمة مفتاحية':'ℹ️ لا يوجد تطابق، رد الترحيب'}</div><div style="white-space:pre-wrap;margin:6px 0">${esc(lr)}</div><button class="btn sm" onclick="wa($('#tph').value,lr)">إرسال</button> <button class="btn bs sm" onclick="cp(lr)">نسخ</button></div>`}
+function cat_(m){if(!LK)return toast('انتظر لحظة وأعد المحاولة');const g={};S.prods.filter(p=>p.on!==0).forEach(p=>(g[p.g||'منتجاتنا']=g[p.g||'منتجاتنا']||[]).push(p));
+const t=`🛍️ *${S.cfg.name}*\n`+Object.keys(g).map(k=>`\n*${k}*\n`+g[k].map(p=>`${p.e||'•'} ${p.n} — ${fm(p.p)} ${S.cfg.cur}`).join('\n')).join('\n')+`\n\n🛒 اطلب من هنا:\n${LK}`;m=='c'?cp(t):wa('',t)}
+/* الحملات */
+const AU={all:'كل العملاء',debt:'أصحاب الديون',appt:'أصحاب المواعيد'};
+function au(k){const t=td();return S.contacts.filter(c=>k=='all'||(k=='debt'&&owed(c.id)>0)||(k=='appt'&&S.appts.some(a=>a.c==c.id&&!a.x&&a.t.slice(0,10)>=t)))}
+function vM(){return (S.camps.map(m=>{const a=au(m.a),s=a.filter(c=>m.s[c.id]).length;return `<div class="c" onclick="cmp('${m.id}')"><div class="rw"><b>${esc(m.n)}</b><span class="bg">${AU[m.a]}</span></div><div class="mu" style="margin:6px 0">${esc(m.m.slice(0,90))}</div><div class="mu">أُرسلت ${fm(s)} من ${fm(a.length)}</div></div>`}).join('')||emp('أنشئ حملتك الأولى: عرض، تذكير بالديون أو بالمواعيد'))+`<button class="fab" onclick="addM()">+</button>`}
+function addM(){form('حملة جديدة',[{k:'n',l:'اسم الحملة'},{k:'a',l:'الجمهور',t:'sel',o:Object.entries(AU)},{k:'m',l:'الرسالة (المتغيرات: {name} {amount} {store})',t:'area',v:'مرحباً {name} 👋 لدينا عرض خاص من {store}…'}],v=>{if(!v.n.trim()||!v.m.trim())return false;S.camps.push({id:uid(),n:v.n.trim(),a:v.a,m:v.m,s:{}})})}
+function cmp(id){const m=S.camps.find(x=>x.id==id),a=au(m.a);
+modal(`<h3>${esc(m.n)}</h3><div class="mu" style="white-space:pre-wrap">${esc(m.m)}</div><div style="margin:10px 0">`+(a.map(c=>`<div class="r"><div class="av">${esc(c.n[0])}</div><div><b>${esc(c.n)}</b></div><button class="btn sm ${m.s[c.id]?'bs':''}" onclick="sendM('${id}','${c.id}')">${m.s[c.id]?'✓ أُرسلت':'إرسال'}</button></div>`).join('')||'<div class="mu">لا يوجد عملاء في هذا الجمهور</div>')+`</div><div style="display:flex;gap:8px"><button class="btn bs sm" onclick="m_('${id}',0)">إعادة التعيين</button><button class="btn bd sm" onclick="m_('${id}',1)">حذف الحملة</button></div>`)}
+function sendM(id,cid){const m=S.camps.find(x=>x.id==id),c=cc(cid);wa(c.p,fill(m.m,c));m.s[cid]=1;save();R();cmp(id)}
+function m_(id,d){const m=S.camps.find(x=>x.id==id);if(d)S.camps=S.camps.filter(x=>x!=m);else m.s={};save();close_();R()}
+/* المتجر */
+function vS(){return `<div class="c"><h3>🔗 رابط متجرك الخاص</h3><div class="mu">يعرض منتجاتك ويرسل الطلبات إلى واتساب ${esc(S.cfg.wa||'(أضف رقمك من ⚙️)')}. ${CL.on()?'يتحدّث الرابط تلقائياً مع أي تعديل.':'أعد مشاركة الرابط بعد أي تعديل على المنتجات.'}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" onclick="sh_('c')">نسخ الرابط</button><button class="btn bs sm" onclick="sh_('w')">مشاركة واتساب</button><button class="btn bs sm" onclick="sh_('o')">معاينة</button></div></div><div class="c"><h3>🛍️ المنتجات (${fm(S.prods.length)})</h3>`
++(S.prods.map(p=>`<div class="r"><div class="av" style="font-size:22px" onclick="editP('${p.id}')">${esc(p.e||'🛍️')}</div><div onclick="editP('${p.id}')"><b>${esc(p.n)}</b><div class="mu">${fm(p.p)} ${esc(S.cfg.cur)}${p.g?' · '+esc(p.g):''}</div></div><button class="tg ${p.on===0?'':'on'}" onclick="tgl('${p.id}')"></button></div>`).join('')||'<div class="mu">أضف منتجاتك لتظهر في المتجر</div>')+`</div><button class="fab" onclick="addP()">+</button>`}
+function sh_(m){if(!LK)return toast('انتظر لحظة وأعد المحاولة');m=='c'?cp(LK):m=='w'?wa('','🛒 تفضل متجر '+S.cfg.name+':\n'+LK):window.open(LK,'_blank','noopener,noreferrer')}
+function tgl(id){const p=S.prods.find(x=>x.id==id);p.on=p.on===0?1:0;save();R()}
+const pf=p=>[{k:'n',l:'اسم المنتج',v:p.n},{k:'p',l:'السعر',t:'number',v:p.p},{k:'g',l:'التصنيف',v:p.g},{k:'e',l:'رمز تعبيري (إيموجي)',v:p.e,h:'🍎'}];
+const okP=v=>{if(!v.n.trim()||!(+v.p>=0)||v.p===''){toast('أدخل الاسم والسعر');return false}};
+function addP(){form('منتج جديد',pf({}),v=>{if(okP(v)===false)return false;S.prods.push({id:uid(),n:v.n.trim(),p:+v.p,g:v.g.trim(),e:v.e.trim(),on:1})})}
+function editP(id){const p=S.prods.find(x=>x.id==id);form('تعديل المنتج',pf(p),v=>{if(okP(v)===false)return false;Object.assign(p,{n:v.n.trim(),p:+v.p,g:v.g.trim(),e:v.e.trim()})},()=>{S.prods=S.prods.filter(x=>x.id!=id)})}
+/* الإعدادات */
+function set_(first){form(first?'ابدأ بإعداد متجرك':'الإعدادات',[{k:'name',l:'اسم المتجر',v:S.cfg.name},{k:'wa',l:'رقم واتساب الأعمال مع رمز الدولة',t:'tel',h:'9677xxxxxxxx',v:S.cfg.wa},{k:'cur',l:'العملة',v:S.cfg.cur},{k:'dm',l:'رسالة تذكير الدين',t:'area',v:S.cfg.dm},{k:'am',l:'رسالة تذكير الموعد',t:'area',v:S.cfg.am}].concat(CL.on()?[{k:'slug',l:'اسم رابط المتجر (حروف إنجليزية وأرقام)',h:'alnoor',v:S.cfg.slug||''}]:[]),v=>{if(CL.on()&&!/^[a-z0-9-]{3,30}$/.test((v.slug||'').trim().toLowerCase())){toast('اسم الرابط: من 3 إلى 30 حرفاً إنجليزياً أو أرقاماً');return false}const w=v.wa.replace(/\D/g,'');if(!v.name.trim()||w.length<8){toast('أدخل اسم المتجر ورقماً صحيحاً');return false}Object.assign(S.cfg,{slug:v.slug!=null?v.slug.trim().toLowerCase():S.cfg.slug,name:v.name.trim(),wa:w,cur:v.cur.trim()||'ر.س',dm:v.dm,am:v.am})},null,`${A?`<div class="mu" style="margin-top:8px">الحساب ${esc(A.phone)} · الاشتراك: ${A.plan=='trial'?'تجريبي':'مدفوع'} · متبقٍ ${fm(Math.max(dl(),0))} يوم</div>`:''}<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${CL.on()?'<button class="btn bd sm" onclick="out_()">تسجيل الخروج</button>':''}<button class="btn bs sm" onclick="shareApp()">📤 شارك التطبيق</button><button class="btn bs sm" onclick="exp()">⬇️ نسخة احتياطية</button><button class="btn bs sm" onclick="$('#impf').click()">⬆️ استيراد</button><input id="impf" type="file" accept=".json" style="display:none" onchange="imp(this)"></div>`)}
+function exp(){if(window.AndroidBridge){AndroidBridge.saveBackup(JSON.stringify(S));return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='wasel-backup.json';a.click()}
+function imp(i){const r=new FileReader();r.onload=()=>{try{const c=san(JSON.parse(r.result));S=Object.assign(S,c,{cfg:Object.assign(S.cfg,c.cfg)});save();close_();R();toast('تم الاستيراد ✅')}catch(e){toast('ملف غير صالح')}};r.readAsText(i.files[0])}
+/* العرض */
+function R(){const T={h:['الرئيسية',vH],c:['العملاء',vC],r:['الردود',vR],m:['الحملات',vM],s:['المتجر',vS]};
+$('#app').innerHTML=`<div class="hd"><div class="rw"><div><small>مرحباً 👋 · إصدار 1.0.5</small><h1>${esc(S.cfg.name)}</h1></div><button class="ib" onclick="set_()">⚙️</button></div><div class="hs">${T[tab][0]}</div></div><main>${T[tab][1]()}</main>`;
+$('#tb').innerHTML=Object.keys(T).map(k=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${ic(k)}<span>${T[k][0]}</span></button>`).join('');
+if(tab=='s'||tab=='r')link().then(l=>LK=l).catch(()=>{})}
+/* واجهة الزبون: متجر برابط خاص */
+/* ===== السحابة والحسابات والاشتراك ===== */
+let A=null,READY=0,OD=[],upm=0,pt;
+const CL={
+on:()=>!!(window.WASEL&&WASEL.url&&WASEL.key),
+ses(){try{return JSON.parse(localStorage.getItem('wasel_ses'))}catch(e){return null}},
+keep(j){const o=this.ses()||{};localStorage.setItem('wasel_ses',JSON.stringify({at:j.access_token,rt:j.refresh_token,uid:j.user?j.user.id:o.uid}))},
+async api(p,o={},retry=1){const s=this.ses(),h=Object.assign({apikey:WASEL.key,'Content-Type':'application/json',Authorization:'Bearer '+(s?s.at:WASEL.key)},o.h||{});
+const r=await fetch(WASEL.url+p,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined});
+if(r.status==401&&s&&s.rt&&retry){await this.refresh();return this.api(p,o,0)}
+const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){j=t}
+if(!r.ok)throw new Error((j&&(j.msg||j.message||j.error_description))||'تعذر الاتصال');return j},
+async refresh(){const s=this.ses(),r=await fetch(WASEL.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:WASEL.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.rt})}),j=await r.json();if(!j.access_token){localStorage.removeItem('wasel_ses');throw new Error('انتهت الجلسة، سجّل الدخول من جديد')}this.keep(j)},
+async auth(up,ph,pw){const j=await this.api(up?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{m:'POST',b:{email:ph+'@wasel-app.com',password:pw}});if(!j||!j.access_token)throw new Error('تعذّر إنشاء الجلسة، تأكد من إعدادات Supabase');this.keep(j)}};
+async function pubStore(){if(!S.cfg.slug)return;await CL.api('/rest/v1/stores?on_conflict=slug',{m:'POST',h:{Prefer:'resolution=merge-duplicates'},b:{slug:S.cfg.slug,uid:CL.ses().uid,data:{n:S.cfg.name,w:S.cfg.wa,c:S.cfg.cur,p:S.prods.filter(p=>p.on!==0).map(p=>[p.n,+p.p,p.g||'',p.e||''])},updated_at:new Date().toISOString()}})}
+function cloudPush(){if(!CL.on()||!CL.ses()||!READY)return;clearTimeout(pt);pt=setTimeout(async()=>{try{await CL.api('/rest/v1/snapshots?on_conflict=uid',{m:'POST',h:{Prefer:'resolution=merge-duplicates'},b:{uid:CL.ses().uid,data:S,updated_at:new Date().toISOString()}});await pubStore()}catch(e){toast(/row-level|policy|permission/i.test(e.message)?'تعذّر الحفظ السحابي: تحقق من الاشتراك أو اسم الرابط':'تعذّرت المزامنة، ستُعاد المحاولة')}},2500)}
+async function boot(){
+if(!CL.on()){R();if(!S.cfg.wa)setTimeout(()=>set_(1),300);return}
+if(!CL.ses())return authUI();
+try{A=await CL.api('/rest/v1/profiles?select=phone,expires_at,plan').then(r=>r[0]);if(!A)throw new Error('الحساب غير مهيأ');
+const d=await CL.api('/rest/v1/snapshots?select=data').then(r=>r[0]&&r[0].data);READY=1;
+if(d){{const c=san(d);S=Object.assign(S,c,{cfg:Object.assign(S.cfg,c.cfg)})}try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}else cloudPush();
+if(new Date(A.expires_at)<new Date())return lockUI();
+R();if(!S.cfg.wa||!S.cfg.slug)setTimeout(()=>set_(1),300);loadOrders();setInterval(loadOrders,6e4)
+}catch(e){if(e instanceof TypeError){R();return toast('لا يوجد اتصال، تعمل على نسخة الجهاز')}authUI(e.message)}}
+const FT=['💬 ردود جاهزة وكتالوج واتساب','🔔 تذكيرات الديون والمواعيد','🛍️ متجر برابط خاص وطلبات تصلك مباشرة','☁️ بياناتك محفوظة ومتزامنة'];
+function authUI(msg){$('#tb').innerHTML='';$('#app').innerHTML=`<div class="hd" style="text-align:center"><div class="lg">💬</div><h1>واصل</h1><div class="hs">أدر متجرك على واتساب بذكاء</div></div><main><div class="c"><div class="seg"><button class="${upm?'':'on'}" onclick="au_(0)">دخول</button><button class="${upm?'on':''}" onclick="au_(1)">حساب جديد</button></div><label>رقم الجوال مع رمز الدولة</label><input id="ap" type="tel" placeholder="9665xxxxxxxx"><label>كلمة السر (8 أحرف على الأقل)</label><input id="aw" type="password" autocomplete="current-password"><button class="btn" id="ab" style="width:100%" onclick="go_()">${upm?'ابدأ تجربة مجانية '+(WASEL.trialDays||14)+' يوماً':'دخول'}</button><div class="mu" id="am" style="margin-top:8px;color:#e5484d">${esc(msg||'')}</div></div><div class="c">${FT.map(x=>`<div class="r">${x}</div>`).join('')}<div class="mu" style="margin-top:6px"><a href="privacy.html" style="color:var(--p)">سياسة الخصوصية</a></div></div></main>`}
+function au_(u){upm=u;authUI()}
+async function go_(){const ph=$('#ap').value.replace(/\D/g,''),pw=$('#aw').value;if(ph.length<8||pw.length<8){$('#am').textContent='أدخل رقماً صحيحاً وكلمة سر من 8 أحرف على الأقل';return}
+$('#ab').disabled=true;$('#ab').textContent='لحظة…';localStorage.removeItem('wasel_ses');
+try{await CL.auth(upm,ph,pw);boot()}catch(e){authUI(/invalid/i.test(e.message)?'رقم الجوال أو كلمة السر غير صحيحة':/already|registered/i.test(e.message)?'هذا الرقم مسجّل، اختر دخول':e.message)}}
+function lockUI(){$('#tb').innerHTML='';$('#app').innerHTML=`<div class="hd" style="text-align:center"><div class="lg">⏳</div><h1>انتهى الاشتراك</h1><div class="hs">بياناتك محفوظة وآمنة، جدّد للمتابعة</div></div><main><div class="c"><button class="btn" style="width:100%;margin-bottom:8px" onclick="renew()">💬 تجديد عبر واتساب</button><button class="btn bs" style="width:100%;margin-bottom:8px" onclick="exp()">⬇️ تنزيل نسخة من بياناتك</button><button class="btn bd" style="width:100%" onclick="out_()">تسجيل الخروج</button></div></main>`}
+const renew=()=>wa(WASEL.admin,'مرحباً، أرغب بتجديد اشتراك واصل. رقم حسابي: '+(A?A.phone:''));
+function out_(){localStorage.removeItem('wasel_ses');localStorage.removeItem(K);location.reload()}
+const dl=()=>A?Math.ceil((new Date(A.expires_at)-Date.now())/864e5):99;
+const bn=()=>A&&dl()<=5?`<div class="c" style="background:#f59e0b1f;box-shadow:none"><div class="rw"><b>⏳ ينتهي اشتراكك خلال ${fm(Math.max(dl(),0))} يوم</b><button class="btn sm" onclick="renew()">تجديد</button></div></div>`:'';
+async function loadOrders(){if(!CL.on()||!S.cfg.slug||!READY)return;try{OD=await CL.api('/rest/v1/orders?slug=eq.'+encodeURIComponent(S.cfg.slug)+'&status=eq.new&order=created_at.desc&limit=30&select=id,body,created_at');if(tab=='h'&&!$('#md').innerHTML)R()}catch(e){}}
+const ordersCard=()=>OD.length?`<div class="c"><h3>🛒 طلبات جديدة (${fm(OD.length)})</h3>`+OD.map(o=>`<div class="r"><div class="av">🧾</div><div><b>${esc(o.body.name||'زبون')}</b><div class="mu">${fm(o.body.total)} ${esc(S.cfg.cur)} · ${new Date(o.created_at).toLocaleString('ar-EG-u-nu-latn',{dateStyle:'short',timeStyle:'short'})}</div></div><button class="btn sm" onclick="od(${o.id})">عرض</button></div>`).join('')+`</div>`:'';
+function od(id){const o=OD.find(x=>x.id==id),b=o.body,ph=String(b.phone||'').replace(/\D/g,'');window.oc=`مرحباً ${b.name||''}، استلمنا طلبك من ${S.cfg.name} وجارٍ تجهيزه ✅`;modal(`<h3>طلب ${esc(b.name||'')}</h3>`+(Array.isArray(b.items)?b.items:[]).map(i=>`<div class="r"><div>${esc(i[0])} × ${esc(i[1])}</div><b>${fm(i[2])}</b></div>`).join('')+`<div class="rw" style="margin:10px 0"><b>الإجمالي</b><b>${fm(b.total)} ${esc(S.cfg.cur)}</b></div>${b.note?`<div class="mu">📝 ${esc(b.note)}</div>`:''}<div style="display:flex;gap:8px;margin-top:12px">${ph?`<button class="btn sm" onclick="wa('${ph}',oc)">💬 تأكيد للزبون</button>`:''}<button class="btn bs sm" onclick="odDone(${o.id})">تم التجهيز</button></div>`)}
+async function odDone(id){try{await CL.api('/rest/v1/orders?id=eq.'+id,{m:'PATCH',b:{status:'done'}});OD=OD.filter(x=>x.id!=id);close_();R()}catch(e){toast('تعذر التحديث')}}
+const SLUG=location.hash.startsWith('#/')?decodeURIComponent(location.hash.slice(2)):'';
+async function loadStore(s){const r=await fetch(WASEL.url+'/rest/v1/rpc/get_store',{method:'POST',headers:{apikey:WASEL.key,Authorization:'Bearer '+WASEL.key,'Content-Type':'application/json'},body:JSON.stringify({s})}).then(r=>r.json());if(!r||!r.n||!Array.isArray(r.p))throw 0;return r}
+async function storeMode(){let d;try{d=SLUG?await loadStore(SLUG):JSON.parse(await unzip(location.hash.slice(3)))}catch(e){$('#app').innerHTML='<div class="c" style="margin:20px">الرابط غير صالح أو منتهٍ، اطلب رابطاً جديداً من المتجر.</div>';return}
+document.title=d.n;let cart={},cat='',q='';
+const draw=()=>{const cs=[...new Set(d.p.map(x=>x[2]).filter(Boolean))],n=Object.values(cart).reduce((a,b)=>a+b,0),tot=d.p.reduce((a,x,i)=>a+(cart[i]||0)*x[1],0);
+$('#app').innerHTML=`<div class="hd"><small>مرحباً بك في</small><h1>${esc(d.n)}</h1><div class="hs">اختر منتجاتك وأرسل طلبك عبر واتساب 💬</div></div><main><input id="sq" placeholder="🔍 ابحث عن منتج" value="${esc(q)}">`
++(cs.length?`<div class="chs"><span class="ch ${!cat?'on':''}" data-c="">الكل</span>${cs.map(c=>`<span class="ch ${cat==c?'on':''}" data-c="${esc(c)}">${esc(c)}</span>`).join('')}</div>`:'')
++`<div class="gr">${d.p.map((x,i)=>[x,i]).filter(([x])=>(!cat||x[2]==cat)&&(!q||x[0].includes(q))).map(([x,i])=>`<div class="pc"><div class="em">${esc(x[3]||'🛍️')}</div><b>${esc(x[0])}</b><div class="mu">${fm(x[1])} ${esc(d.c)}</div>${cart[i]?`<div class="st"><button data-i="${i}" data-d="-1">−</button><b>${cart[i]}</b><button data-i="${i}" data-d="1">+</button></div>`:`<button class="btn sm" data-i="${i}" data-d="1">أضف</button>`}</div>`).join('')||'<div class="mu">لا توجد منتجات</div>'}</div></main>`
++(n?`<div class="cb"><div><b>${fm(n)}</b> منتج · ${fm(tot)} ${esc(d.c)}</div><button class="btn sm" id="go">إتمام الطلب</button></div>`:'')};
+$('#app').onclick=e=>{const t=e.target;if(t.dataset.i!=null){const i=t.dataset.i;cart[i]=Math.max(0,(cart[i]||0)+ +t.dataset.d);if(!cart[i])delete cart[i];draw()}else if(t.dataset.c!=null){cat=t.dataset.c;draw()}else if(t.id=='go')modal(`<h3>إتمام الطلب</h3><label>اسمك</label><input id="on"><label>جوالك (لتأكيد الطلب)</label><input id="op" type="tel"><label>العنوان / ملاحظات</label><textarea id="oa" rows="2"></textarea><button class="btn" style="width:100%" onclick="sendO()">إرسال الطلب عبر واتساب</button>`)};
+$('#app').oninput=e=>{if(e.target.id=='sq'){q=e.target.value;draw();const s=$('#sq');s.focus();s.setSelectionRange(99,99)}};
+window.sendO=()=>{const items=d.p.map((x,i)=>cart[i]?[x[0],cart[i],cart[i]*x[1]]:null).filter(Boolean),tot=items.reduce((a,i)=>a+i[2],0),nm=$('#on').value.trim(),ph=$('#op').value.replace(/\D/g,''),nt=$('#oa').value.trim();
+if(SLUG)fetch(WASEL.url+'/rest/v1/orders',{method:'POST',keepalive:true,headers:{apikey:WASEL.key,Authorization:'Bearer '+WASEL.key,'Content-Type':'application/json'},body:JSON.stringify({slug:SLUG,body:{name:nm,phone:ph,note:nt,items,total:tot}})}).catch(()=>{});
+wa(d.w,`🛒 *طلب جديد*${nm?' من '+nm:''}\n`+items.map(i=>`• ${i[0]} × ${i[1]} = ${fm(i[2])} ${d.c}`).join('\n')+`\n\n*الإجمالي: ${fm(tot)} ${d.c}*`+(nt?`\n📝 ${nt}`:''))};
+draw()}
+addEventListener('hashchange',()=>location.reload());
+if(location.hash.startsWith('#s=')||location.hash.startsWith('#/'))storeMode();else{addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;if(tab=='h')R()});boot()}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
