@@ -112,9 +112,9 @@ const close_=()=>{$('#md').innerHTML=''};
 const go=t=>{tab=t;R()};
 const emp=t=>`<div class="c mu" style="text-align:center;padding:26px">${t}</div>`;
 const b64u=b=>{let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-async function zip(s){return b64u(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())}
-async function unzip(c){const b=Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
-const PUB='https://asd716002108mm-glitch.github.io/wasil/';const link=async()=>CL.on()&&S.cfg.slug?PUB+'#/'+S.cfg.slug:PUB+'#s='+await zip(JSON.stringify({n:S.cfg.name,w:S.cfg.wa,c:S.cfg.cur,p:S.prods.filter(p=>p.on!==0).map(p=>[p.n,+p.p,p.g||'',p.e||''])}));
+async function zip(s){try{return b64u(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())}catch(e){return 'u.'+b64u(new TextEncoder().encode(s).buffer)}}
+async function unzip(c){if(c.startsWith('u.'))c=c.slice(2),c='u='+c;const raw=c.startsWith('u=');if(raw)c=c.slice(2);const b=Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));if(raw)return new TextDecoder().decode(b);return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
+const PUB=location.href.split('#')[0].replace(/index\.html$/,'').replace(/baqala\.html$/,'');const link=async()=>CL.on()&&S.cfg.slug?PUB+'#/'+S.cfg.slug:PUB+'#s='+await zip(JSON.stringify({n:S.cfg.name,w:S.cfg.wa,c:S.cfg.cur,p:S.prods.filter(p=>p.on!==0).map(p=>[p.n,+p.p,p.g||'',p.e||''])}));
 function form(t,fs,cb,del,ex=''){window.dl_=del;window.fs_=()=>{const v={};fs.forEach(f=>v[f.k]=$('#f_'+f.k).value);if(cb(v)!==false){save();close_();R()}};
 modal(`<h3>${t}</h3>`+fs.map(f=>`<label>${f.l}</label>`+(f.t=='area'?`<textarea id="f_${f.k}" rows="3">${esc(f.v||'')}</textarea>`:f.t=='sel'?`<select id="f_${f.k}">${f.o.map(o=>`<option value="${o[0]}"${o[0]==f.v?' selected':''}>${o[1]}</option>`).join('')}</select>`:`<input id="f_${f.k}" type="${f.t||'text'}" value="${esc(f.v||'')}" ${f.h?`placeholder="${f.h}"`:''}>`)).join('')+`<button class="btn" style="width:100%" onclick="fs_()">حفظ</button>`+(del?`<button class="btn bd" style="width:100%;margin-top:8px" onclick="close_();dl_();save();R()">حذف</button>`:'')+ex)}
 /* الرئيسية */
@@ -229,7 +229,7 @@ function od(id){const o=OD.find(x=>x.id==id),b=o.body,ph=String(b.phone||'').rep
 async function odDone(id){try{await CL.api('/rest/v1/orders?id=eq.'+id,{m:'PATCH',b:{status:'done'}});OD=OD.filter(x=>x.id!=id);close_();R()}catch(e){toast('تعذر التحديث')}}
 const SLUG=location.hash.startsWith('#/')?decodeURIComponent(location.hash.slice(2)):'';
 async function loadStore(s){const r=await fetch(WASEL.url+'/rest/v1/rpc/get_store',{method:'POST',headers:{apikey:WASEL.key,Authorization:'Bearer '+WASEL.key,'Content-Type':'application/json'},body:JSON.stringify({s})}).then(r=>r.json());if(!r||!r.n||!Array.isArray(r.p))throw 0;return r}
-async function storeMode(){let d;try{d=SLUG?await loadStore(SLUG):JSON.parse(await unzip(location.hash.slice(3)))}catch(e){$('#app').innerHTML='<div class="c" style="margin:20px">الرابط غير صالح أو منتهٍ، اطلب رابطاً جديداً من المتجر.</div>';return}
+async function storeMode(){let d;try{d=SLUG?await loadStore(SLUG):location.hash.startsWith('#local')?JSON.parse(localStorage.getItem('wasil_live_baqala')||'null'):JSON.parse(await unzip(location.hash.startsWith('#u=')?'u='+location.hash.slice(3):location.hash.slice(3)));if(!d||!Array.isArray(d.p))throw 0}catch(e){$('#app').innerHTML='<div class="c" style="margin:20px">الرابط غير صالح أو منتهٍ، اطلب رابطاً جديداً من المتجر.</div>';return}
 document.title=d.n;let cart={},cat='',q='';
 const draw=()=>{const cs=[...new Set(d.p.map(x=>x[2]).filter(Boolean))],n=Object.values(cart).reduce((a,b)=>a+b,0),tot=d.p.reduce((a,x,i)=>a+(cart[i]||0)*x[1],0);
 $('#app').innerHTML=`<div class="hd"><small>مرحباً بك في</small><h1>${esc(d.n)}</h1><div class="hs">اختر منتجاتك وأرسل طلبك عبر واتساب 💬</div></div><main><input id="sq" placeholder="🔍 ابحث عن منتج" value="${esc(q)}">`
@@ -243,7 +243,7 @@ if(SLUG)fetch(WASEL.url+'/rest/v1/orders',{method:'POST',keepalive:true,headers:
 wa(d.w,`🛒 *طلب جديد*${nm?' من '+nm:''}\n`+items.map(i=>`• ${i[0]} × ${i[1]} = ${fm(i[2])} ${d.c}`).join('\n')+`\n\n*الإجمالي: ${fm(tot)} ${d.c}*`+(nt?`\n📝 ${nt}`:''))};
 draw()}
 addEventListener('hashchange',()=>location.reload());
-if(location.hash.startsWith('#s=')||location.hash.startsWith('#/'))storeMode();else{setTimeout(()=>queueWasilSync(0),1200);addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;if(tab=='h')R()});boot()}
+if(location.hash.startsWith('#s=')||location.hash.startsWith('#u=')||location.hash.startsWith('#local')||location.hash.startsWith('#/'))storeMode();else{setTimeout(()=>queueWasilSync(0),1200);addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;if(tab=='h')R()});boot()}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
